@@ -1,0 +1,47 @@
+Welcome to the MiensWeeper wiki!
+
+Welcome to the MinesWeeprer wiki!
+As mentioned in the README file this is a Project For JetBrains Academy Kotlin Course
+First thing First I will divide this project Into two parts/stages
+First Part Is Laying down All the contents of the MinesField
+In this stage
+1- The ‘.’ represents the empty cell
+2- The ‘X’ represents a Mine
+3- Numbers represents the number of surrounding Mines
+
+for this, I used three functions On an Array called primaryArray which is A charArray which will contain the MinesField
+The first function is called printingDots() which is responsible for filling the primaryArray with dots (empty cells)
+The second function is called placing Mines which is responsible for placing A given Number of Mines (Given By the User/Player) randomly in the primaryArray
+The Third function is called check() You will find it in the LookingArround class and it’s responsible for Placing the Hints
+
+Now we have Our MinesField Ready But it needs to be Hidden And this Leads Us to the Second Stage
+-————————————————————————————————————————————————————————————————————————
+
+The Second Part
+For this Part, we will be working with the finalMinesField Array
+In this stage
+1- The ‘.’ represents the Undiscovered cell
+2- The ‘/’ represents the discovered empty cells
+3- The ‘*’ represents the cells Marked As containing mines
+3- Numbers represents the number of surrounding Mines
+
+first, I want to make this stage’s goals clear:-
+On the user’s click, we need to terminate if this is his first click or not
+
+if it was his first click (we check this by the firstClick() function):-
+When the user makes his/her first Click …. The cell which he clicks on must be empty
+besides being empty we need this cell to discover the empty cells beside it And for that, I’m using the flood field algorithm which you can find in the function floodField()
+
+If it wasn’t his first click
+
+we go on with the logic below: (in the setDeleteMines() function)
+If the cell is empty and has no mines around, all the cells around it, including the marked ones, can be explored, and it should be done automatically. Also, if next to the explored cell there is another empty one with no mines around, all the cells around it should be explored as well, and so on, until no more can be explored automatically.
+
+If a cell is empty and has mines around it, only that cell is explored, revealing a number of mines around it.
+
+If the explored cell contains a mine, the game ends and the player loses.
+
+Now this Array Starts With also being filled by dots like the primaryArray by the printingDots() function
+Then we Go over to the setDeleteMines() function in the class Playing So that The user which fills the finalMinesField Array gradually as the user Plays!
+
+I hope this was clear!
